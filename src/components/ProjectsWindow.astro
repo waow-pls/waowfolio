@@ -1,0 +1,159 @@
+---
+import type { CollectionEntry } from "astro:content";
+import Window from "./Window.astro";
+
+interface Props {
+  projects: CollectionEntry<"projects">[];
+}
+
+const { projects } = Astro.props;
+---
+
+<Window title="PROJECTS" size="lg">
+  <div class="sec-row">
+    <span class="h">featured</span>
+    <span class="muted small">coding + coin projects on solana</span>
+  </div>
+  <div class="cards">
+    {
+      projects.map((project) => (
+        <article class="card">
+          {
+            project.data.placeholder ? (
+              <div class="ph-img ph-img-empty">
+                <span>{project.data.imageAlt}</span>
+              </div>
+            ) : (
+              <div class="ph-img">
+                <img
+                  src={project.data.image}
+                  alt={project.data.imageAlt}
+                  width="640"
+                  height="300"
+                />
+              </div>
+            )
+          }
+          <div class="name">{project.data.title}</div>
+          <div class="tags">
+            {project.data.tags.map((tag) => (
+              <span class="tag">{tag}</span>
+            ))}
+          </div>
+          <div class="desc">{project.data.description}</div>
+        </article>
+      ))
+    }
+  </div>
+  <div class="more"><a href="/projects">view all projects →</a></div>
+</Window>
+
+<style>
+  .sec-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 10px;
+  }
+
+  .sec-row .h {
+    font-family: "ChicagoFLF", sans-serif;
+    font-size: 13px;
+    color: #0f1219;
+  }
+
+  .cards {
+    display: flex;
+    gap: 14px;
+  }
+
+  .card {
+    flex: 1;
+    min-width: 0;
+    border: 1px solid #111;
+    background: #e6e6e6;
+    padding: 8px;
+  }
+
+  .ph-img {
+    position: relative;
+    height: 300px;
+    border: 1px dashed #777;
+    background: #d2d2d2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .ph-img-empty::before,
+  .ph-img-empty::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 100%;
+    height: 1px;
+    background: #b0b0b0;
+  }
+
+  .ph-img-empty::before {
+    transform: rotate(42deg) scaleX(1.3);
+  }
+
+  .ph-img-empty::after {
+    transform: rotate(-42deg) scaleX(1.3);
+  }
+
+  .ph-img span {
+    position: relative;
+    background: #d2d2d2;
+    padding: 2px 6px;
+    font-size: 11px;
+    color: #444;
+  }
+
+  .ph-img img {
+    display: block;
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+  }
+
+  .name {
+    font-family: "ChicagoFLF", sans-serif;
+    font-size: 15px;
+    font-weight: 400;
+    color: #0f1219;
+    margin: 9px 0 6px;
+  }
+
+  .tags {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 6px;
+  }
+
+  .tag {
+    border: 1px solid #111;
+    background: #ccc;
+    font-size: 10px;
+    padding: 0 5px;
+    line-height: 16px;
+  }
+
+  .desc {
+    font-size: 11px;
+  }
+
+  .more {
+    text-align: right;
+    margin-top: 12px;
+  }
+
+  @media (max-width: 980px) {
+    .cards {
+      flex-direction: column;
+    }
+  }
+</style>

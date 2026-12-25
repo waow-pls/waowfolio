@@ -1,0 +1,46 @@
+<div class="pagedoll" aria-label="pagedoll placeholder">
+  <div class="n">pagedoll</div>
+  <div class="p">placeholder</div>
+  <div class="d">150 × 220</div>
+</div>
+
+<style>
+  .pagedoll {
+    position: fixed;
+    right: 22px;
+    bottom: 40px;
+    width: 150px;
+    height: 220px;
+    border: 1px dashed #777;
+    background: rgba(210, 210, 210, 0.92);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    color: #444;
+    z-index: 5;
+  }
+
+  .n {
+    font-family: "ChicagoFLF", sans-serif;
+    font-size: 14px;
+  }
+
+  .p {
+    font-size: 11px;
+    color: #555;
+  }
+
+  .d {
+    font-size: 10px;
+    color: #666;
+  }
+
+  @media (max-width: 980px) {
+    .pagedoll {
+      position: static;
+      margin: 16px auto 8px;
+    }
+  }
+</style>

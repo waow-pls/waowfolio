@@ -1,0 +1,125 @@
+---
+import { GITHUB_URL, X_URL_PLACEHOLDER } from "../config";
+import IconGithub from "./IconGithub.astro";
+import IconX from "./IconX.astro";
+
+interface Props {
+  current?: "home" | "about" | "blog" | "sitemap";
+}
+
+const { current = "home" } = Astro.props;
+
+const links = [
+  { href: "/", id: "home", label: "Home" },
+  { href: "/about", id: "about", label: "About" },
+  { href: "/blog", id: "blog", label: "Blog" },
+  { href: "/sitemap", id: "sitemap", label: "Sitemap" },
+] as const;
+---
+
+<nav class="navbar">
+  <a class="logo" href="/">waow</a>
+  <div class="links">
+    {
+      links.map((link) => (
+        <a href={link.href} class:list={[current === link.id && "active"]}>
+          {link.label}
+        </a>
+      ))
+    }
+  </div>
+  <div class="social">
+    <a href={X_URL_PLACEHOLDER} aria-label="X / Twitter placeholder">
+      <IconX size={22} />
+    </a>
+    <a href={GITHUB_URL} aria-label="GitHub" rel="noopener noreferrer">
+      <IconGithub size={26} />
+    </a>
+  </div>
+</nav>
+
+<style>
+  .navbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    width: 100%;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    background: rgba(137, 138, 145, 0.5);
+    border-bottom: 1px solid whitesmoke;
+    font-family: "ChicagoFLF", sans-serif;
+    color: whitesmoke;
+  }
+
+  .logo {
+    flex: 1;
+    font-size: 18px;
+    padding-left: 4px;
+    color: whitesmoke;
+  }
+
+  .links {
+    display: flex;
+    gap: 4px;
+  }
+
+  .links a {
+    position: relative;
+    padding: 12px 8px;
+    font-size: 14px;
+    color: whitesmoke;
+  }
+
+  .links .active::after {
+    content: "";
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    bottom: 6px;
+    height: 3px;
+    background: rgb(145, 171, 196);
+  }
+
+  .social {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 14px;
+    padding-right: 4px;
+  }
+
+  .social a {
+    color: whitesmoke;
+    display: flex;
+  }
+
+  .social :global(svg) {
+    display: block;
+    fill: whitesmoke;
+  }
+
+  @media (max-width: 700px) {
+    .navbar {
+      height: auto;
+      min-height: 46px;
+      flex-wrap: wrap;
+      row-gap: 4px;
+      padding: 6px 12px;
+    }
+
+    .logo,
+    .social {
+      flex: none;
+    }
+
+    .links {
+      order: 3;
+      width: 100%;
+      justify-content: center;
+    }
+  }
+</style>

@@ -1,0 +1,59 @@
+---
+import type { ButtonSlot } from "../data/buttons";
+import Window from "./Window.astro";
+
+interface Props {
+  title: string;
+  buttons: ButtonSlot[];
+  caption: string;
+}
+
+const { title, buttons, caption } = Astro.props;
+---
+
+<Window title={title}>
+  <div class="grid">
+    {
+      buttons.map((button) => (
+        <a class="slot" href={button.href} title={button.alt}>
+          <img src={button.image} alt={button.alt} width="88" height="31" />
+        </a>
+      ))
+    }
+  </div>
+  <div class="caption">{caption}</div>
+</Window>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, 88px);
+    gap: 4px;
+    justify-content: center;
+  }
+
+  .slot {
+    width: 88px;
+    height: 31px;
+    border: 1px dashed #666;
+    background: #d4d4d4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .slot img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .caption {
+    text-align: center;
+    font-size: 10px;
+    color: #60739f;
+    margin-top: 7px;
+  }
+</style>
