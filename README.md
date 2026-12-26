@@ -1,6 +1,6 @@
 # waowfolio
 
-**waow** is SUGOI's portfolio site for Solana coding and coin projects. This repo is a static [Astro](https://astro.build) site, ready to host on Vercel. Nothing is deployed from this repository yet.
+personal site for showing coin and non-coin related projects. mostly the former.  
 
 ## Commands
 
