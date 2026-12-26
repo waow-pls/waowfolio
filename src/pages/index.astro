@@ -6,6 +6,7 @@ import Banner from "../components/Banner.astro";
 import ButtonGridWindow from "../components/ButtonGridWindow.astro";
 import CommitsWindow from "../components/CommitsWindow.astro";
 import GuestbookWindow from "../components/GuestbookWindow.astro";
+import Navbar from "../components/Navbar.astro";
 import Pagedoll from "../components/Pagedoll.astro";
 import ProjectsWindow from "../components/ProjectsWindow.astro";
 import XFeedWindow from "../components/XFeedWindow.astro";
@@ -20,9 +21,12 @@ const featuredProjects = (await getCollection("projects"))
   .slice(0, 2);
 ---
 
-<BaseLayout title="waow" current="home">
+<BaseLayout title="waow" current="home" showNavbar={false}>
   <main class="home" id="main">
-    <Banner />
+    <div class="site-header">
+      <Navbar current="home" attached />
+      <Banner />
+    </div>
 
     <div class="columns">
       <div class="col col-left">

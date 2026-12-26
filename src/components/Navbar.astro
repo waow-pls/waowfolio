@@ -6,9 +6,10 @@ import IconX from "./IconX.astro";
 
 interface Props {
   current?: "home" | "about" | "blog" | "sitemap";
+  attached?: boolean;
 }
 
-const { current = "home" } = Astro.props;
+const { current = "home", attached = false } = Astro.props;
 
 const links = [
   { href: "/", id: "home", label: "Home" },
@@ -18,7 +19,7 @@ const links = [
 ] as const;
 ---
 
-<nav class="navbar">
+<nav class:list={["navbar", attached && "navbar-attached"]}>
   <a class="logo" href="/">waow</a>
   <div class="links">
     {
@@ -64,6 +65,11 @@ const links = [
     border-bottom: 1px solid whitesmoke;
     font-family: "ChicagoFLF", sans-serif;
     color: whitesmoke;
+  }
+
+  .navbar-attached {
+    position: static;
+    border-bottom: 0;
   }
 
   .logo {
