@@ -1,0 +1,59 @@
+---
+import { guestbookEntries } from "../data/guestbook";
+import Window from "./Window.astro";
+
+const preview = guestbookEntries.slice(0, 3);
+---
+
+<Window title="GUESTBOOK" panelPadding="10px 12px">
+  {
+    preview.map((entry) => (
+      <>
+        <div class="gb-row">
+          <span class="who">{entry.name}</span>
+          <span class="muted">·</span>
+          <span class="msg">{entry.message}</span>
+          <span class="when">{entry.date}</span>
+        </div>
+        <hr class="div" />
+      </>
+    ))
+  }
+  <div class="gb-more"><a href="/guestbook">read all guestbook posts →</a></div>
+</Window>
+
+<style>
+  .gb-row {
+    display: flex;
+    gap: 8px;
+    align-items: baseline;
+    white-space: nowrap;
+    overflow: hidden;
+    min-width: 0;
+  }
+
+  .who {
+    flex: none;
+  }
+
+  .msg {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .when {
+    flex: none;
+    font-size: 10px;
+    color: #60739f;
+  }
+
+  hr.div {
+    margin: 6px 0;
+  }
+
+  .gb-more {
+    text-align: center;
+  }
+</style>

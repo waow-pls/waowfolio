@@ -1,0 +1,20 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Window from "./Window.astro";
+
+interface Props {
+  title: string;
+  windowTitle: string;
+  current?: "home" | "about" | "blog" | "sitemap";
+}
+
+const { title, windowTitle, current } = Astro.props;
+---
+
+<BaseLayout title={title} current={current}>
+  <main class="stub" id="main">
+    <Window title={windowTitle}>
+      <p>under construction</p>
+    </Window>
+  </main>
+</BaseLayout>

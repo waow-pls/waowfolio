@@ -1,0 +1,196 @@
+@font-face {
+  font-family: "ChicagoFLF";
+  src: url("/fonts/ChicagoFLF.ttf") format("truetype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/fonts/JetBrainsMono-Regular.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/fonts/JetBrainsMono-Italic.woff2") format("woff2");
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  --bg: #01090f;
+  --text: #222939;
+  --muted: #60739f;
+  --link: #5049b9;
+  --win: #ccc;
+  --panel: #ddd;
+  --border: #111;
+  --nav: rgba(137, 138, 145, 0.5);
+  --nav-underline: rgb(145, 171, 196);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  min-width: 320px;
+}
+
+@media (min-width: 1440px) {
+  .page-home {
+    min-height: 1040px;
+  }
+}
+
+body {
+  min-height: 100vh;
+  background: var(--bg) url("/spacebg.png") repeat;
+  font-family: "JetBrains Mono", monospace;
+  font-weight: 300;
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--text);
+}
+
+a {
+  color: var(--link);
+  text-decoration: none;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 8px;
+  top: -40px;
+  z-index: 20;
+  background: #fff;
+  color: var(--text);
+  padding: 6px 8px;
+}
+
+.skip-link:focus {
+  top: 8px;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.small {
+  font-size: 10px;
+}
+
+hr.div {
+  border: 0;
+  border-top: 1px solid #aaa;
+  margin: 7px 0;
+}
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.stage {
+  position: relative;
+  width: 1440px;
+  max-width: 100%;
+  height: 994px;
+  margin: 0 auto;
+  flex: 1;
+}
+
+.slot-wallet,
+.slot-xfeed,
+.slot-personality,
+.slot-projects,
+.slot-guestbook,
+.slot-github,
+.slot-affiliates,
+.slot-links {
+  position: absolute;
+}
+
+.slot-wallet { left: 64px; top: 36px; width: 280px; }
+.slot-xfeed { left: 64px; top: 186px; width: 280px; }
+.slot-personality { left: 64px; top: 560px; width: 280px; }
+.slot-projects { left: 372px; top: 22px; width: 696px; }
+.slot-guestbook { left: 372px; top: 760px; width: 696px; }
+.slot-github { left: 1096px; top: 50px; width: 280px; }
+.slot-affiliates { left: 1096px; top: 378px; width: 280px; }
+.slot-links { left: 1096px; top: 618px; width: 280px; }
+
+.stub {
+  width: min(696px, calc(100% - 32px));
+  margin: 36px auto 56px;
+  flex: 1;
+}
+
+@media (max-width: 1439px) {
+  .stage {
+    width: 100%;
+    height: auto;
+    padding: 16px;
+    display: grid;
+    grid-template-columns: minmax(0, 280px) minmax(0, 1fr) minmax(0, 280px);
+    column-gap: 16px;
+    row-gap: 16px;
+    align-items: start;
+  }
+
+  .slot-wallet,
+  .slot-xfeed,
+  .slot-personality,
+  .slot-projects,
+  .slot-guestbook,
+  .slot-github,
+  .slot-affiliates,
+  .slot-links {
+    position: static;
+    width: auto;
+  }
+
+  .slot-wallet,
+  .slot-xfeed,
+  .slot-personality { grid-column: 1; }
+
+  .slot-projects,
+  .slot-guestbook { grid-column: 2; }
+
+  .slot-github,
+  .slot-affiliates,
+  .slot-links { grid-column: 3; }
+}
+
+@media (max-width: 980px) {
+  .stage {
+    grid-template-columns: 1fr;
+  }
+
+  .slot-wallet,
+  .slot-xfeed,
+  .slot-personality,
+  .slot-projects,
+  .slot-guestbook,
+  .slot-github,
+  .slot-affiliates,
+  .slot-links {
+    grid-column: 1;
+    min-width: 0;
+    max-width: 100%;
+  }
+}

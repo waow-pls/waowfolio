@@ -1,0 +1,47 @@
+---
+import { GITHUB_URL, X_URL_PLACEHOLDER } from "../config";
+import IconGithub from "./IconGithub.astro";
+import IconX from "./IconX.astro";
+import Window from "./Window.astro";
+---
+
+<Window title="LINKS">
+  <div class="row">
+    <span class="k">
+      <IconX size={12} />
+      twitter / x
+    </span>
+    <a class="muted small" href={X_URL_PLACEHOLDER}>link placeholder</a>
+  </div>
+  <div class="row">
+    <span class="k">
+      <IconGithub size={13} />
+      github
+    </span>
+    <a href={GITHUB_URL} rel="noopener noreferrer">github.com/waow-pls</a>
+  </div>
+</Window>
+
+<style>
+  .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+  }
+
+  .row + .row {
+    margin-top: 5px;
+  }
+
+  .k {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .k :global(svg) {
+    fill: #222939;
+    display: block;
+  }
+</style>

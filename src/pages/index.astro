@@ -1,16 +1,44 @@
 ---
+import { getCollection } from "astro:content";
+import ButtonGridWindow from "../components/ButtonGridWindow.astro";
+import GithubFeedWindow from "../components/GithubFeedWindow.astro";
+import GuestbookWindow from "../components/GuestbookWindow.astro";
+import LinksWindow from "../components/LinksWindow.astro";
+import ProjectsWindow from "../components/ProjectsWindow.astro";
+import WalletWindow from "../components/WalletWindow.astro";
+import XFeedWindow from "../components/XFeedWindow.astro";
+import { affiliateButtons, personalityButtons } from "../data/buttons";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { getGithubActivity } from "../lib/github";
+
+const githubItems = await getGithubActivity();
+const featuredProjects = (await getCollection("projects"))
+  .filter((project) => project.data.featured)
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, 2);
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout title="waow" current="home">
+  <main class="stage" id="main">
+    <div class="slot-wallet"><WalletWindow /></div>
+    <div class="slot-xfeed"><XFeedWindow /></div>
+    <div class="slot-personality">
+      <ButtonGridWindow
+        title="PERSONALITY"
+        buttons={personalityButtons}
+        caption="personality buttons — placeholders"
+      />
+    </div>
+    <div class="slot-projects"><ProjectsWindow projects={featuredProjects} /></div>
+    <div class="slot-guestbook"><GuestbookWindow /></div>
+    <div class="slot-github"><GithubFeedWindow items={githubItems} /></div>
+    <div class="slot-affiliates">
+      <ButtonGridWindow
+        title="AFFILIATES"
+        buttons={affiliateButtons}
+        caption="affiliate buttons — placeholders"
+      />
+    </div>
+    <div class="slot-links"><LinksWindow /></div>
+  </main>
+</BaseLayout>

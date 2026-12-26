@@ -1,5 +1,7 @@
 // @ts-check
-import { defineConfig } from 'astro/config';
+import { defineConfig } from "astro/config";
 
-// https://astro.build/config
-export default defineConfig({});
+// Static output is the Astro default and is Vercel-ready without an adapter.
+export default defineConfig({
+  output: "static",
+});

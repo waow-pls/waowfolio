@@ -1,0 +1,59 @@
+---
+interface Props {
+  title: string;
+  size?: "default" | "lg";
+  panelPadding?: string;
+  class?: string;
+}
+
+const { title, size = "default", panelPadding, class: className } = Astro.props;
+---
+
+<section class:list={["win", size === "lg" && "win-lg", className]}>
+  <h2 class="title">{title}</h2>
+  <div class="panel" style={panelPadding ? `padding: ${panelPadding}` : undefined}>
+    <slot />
+  </div>
+</section>
+
+<style>
+  .win {
+    border: 1px solid #111;
+    background: #ccc;
+    box-shadow:
+      inset 1px 1px 0 0 #fff,
+      inset -1px -1px 0 0 #999;
+    padding: 0 4px 4px;
+    max-width: 100%;
+  }
+
+  .title {
+    font-family: "ChicagoFLF", sans-serif;
+    font-weight: 400;
+    text-align: center;
+    font-size: 13px;
+    line-height: 1;
+    padding: 5px 0;
+    color: #0f1219;
+  }
+
+  .panel {
+    border: 1px solid #111;
+    background: #ddd;
+    box-shadow:
+      -1px -1px 0 0 #999,
+      1px 1px 0 0 #fff,
+      inset 1px 1px 0 0 #fff,
+      inset -1px -1px 0 0 #999;
+    padding: 10px;
+  }
+
+  .win-lg .title {
+    font-size: 16px;
+    padding: 7px 0;
+  }
+
+  .win-lg .panel {
+    padding: 14px;
+  }
+</style>
