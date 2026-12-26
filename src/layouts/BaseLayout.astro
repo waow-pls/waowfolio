@@ -1,7 +1,6 @@
 ---
 import Footer from "../components/Footer.astro";
 import Navbar from "../components/Navbar.astro";
-import Pagedoll from "../components/Pagedoll.astro";
 import "../styles/global.css";
 
 interface Props {
@@ -29,6 +28,5 @@ const { title, current = "home" } = Astro.props;
       <slot />
       <Footer />
     </div>
-    <Pagedoll />
   </body>
 </html>
