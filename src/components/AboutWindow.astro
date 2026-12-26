@@ -1,0 +1,49 @@
+---
+import { aboutPreview } from "../data/about";
+import Window from "./Window.astro";
+---
+
+<Window title="ABOUT">
+  <div class="top">
+    <div class="avatar">{aboutPreview.avatarAlt}</div>
+    <ul class="facts">
+      {aboutPreview.facts.map((fact) => <li>{fact}</li>)}
+    </ul>
+  </div>
+  <p class="body">{aboutPreview.body}</p>
+</Window>
+
+<style>
+  .top {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .avatar {
+    width: 92px;
+    height: 92px;
+    flex: none;
+    border: 1px dashed #777;
+    background: #d2d2d2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 11px;
+    white-space: nowrap;
+    color: #444;
+    padding: 4px;
+  }
+
+  .facts {
+    list-style: none;
+    font-size: 11px;
+    line-height: 1.45;
+    white-space: nowrap;
+  }
+
+  .body {
+    font-size: 11px;
+  }
+</style>

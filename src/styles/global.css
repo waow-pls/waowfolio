@@ -44,10 +44,8 @@ html {
   min-width: 320px;
 }
 
-@media (min-width: 1440px) {
-  .page-home {
-    min-height: 1040px;
-  }
+.page-home {
+  min-height: 100vh;
 }
 
 body {
@@ -105,34 +103,28 @@ hr.div {
   flex-direction: column;
 }
 
-.stage {
-  position: relative;
-  width: 1440px;
-  max-width: 100%;
-  height: 994px;
-  margin: 0 auto;
+.home {
+  width: min(1100px, calc(100% - 64px));
+  margin: 16px auto 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
   flex: 1;
 }
 
-.slot-wallet,
-.slot-xfeed,
-.slot-personality,
-.slot-projects,
-.slot-guestbook,
-.slot-github,
-.slot-affiliates,
-.slot-links {
-  position: absolute;
+.columns {
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr) 150px;
+  gap: 20px;
+  align-items: start;
 }
 
-.slot-wallet { left: 64px; top: 36px; width: 280px; }
-.slot-xfeed { left: 64px; top: 186px; width: 280px; }
-.slot-personality { left: 64px; top: 560px; width: 280px; }
-.slot-projects { left: 372px; top: 22px; width: 696px; }
-.slot-guestbook { left: 372px; top: 760px; width: 696px; }
-.slot-github { left: 1096px; top: 50px; width: 280px; }
-.slot-affiliates { left: 1096px; top: 378px; width: 280px; }
-.slot-links { left: 1096px; top: 618px; width: 280px; }
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
 
 .stub {
   width: min(696px, calc(100% - 32px));
@@ -140,57 +132,12 @@ hr.div {
   flex: 1;
 }
 
-@media (max-width: 1439px) {
-  .stage {
-    width: 100%;
-    height: auto;
-    padding: 16px;
-    display: grid;
-    grid-template-columns: minmax(0, 280px) minmax(0, 1fr) minmax(0, 280px);
-    column-gap: 16px;
-    row-gap: 16px;
-    align-items: start;
-  }
-
-  .slot-wallet,
-  .slot-xfeed,
-  .slot-personality,
-  .slot-projects,
-  .slot-guestbook,
-  .slot-github,
-  .slot-affiliates,
-  .slot-links {
-    position: static;
-    width: auto;
-  }
-
-  .slot-wallet,
-  .slot-xfeed,
-  .slot-personality { grid-column: 1; }
-
-  .slot-projects,
-  .slot-guestbook { grid-column: 2; }
-
-  .slot-github,
-  .slot-affiliates,
-  .slot-links { grid-column: 3; }
-}
-
 @media (max-width: 980px) {
-  .stage {
-    grid-template-columns: 1fr;
+  .home {
+    width: calc(100% - 24px);
   }
 
-  .slot-wallet,
-  .slot-xfeed,
-  .slot-personality,
-  .slot-projects,
-  .slot-guestbook,
-  .slot-github,
-  .slot-affiliates,
-  .slot-links {
-    grid-column: 1;
-    min-width: 0;
-    max-width: 100%;
+  .columns {
+    grid-template-columns: 1fr;
   }
 }

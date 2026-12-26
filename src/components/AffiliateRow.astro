@@ -1,0 +1,46 @@
+---
+import type { ButtonSlot } from "../data/buttons";
+
+interface Props {
+  buttons: ButtonSlot[];
+}
+
+const { buttons } = Astro.props;
+---
+
+<div class="row">
+  {
+    buttons.map((button) => (
+      <a class="slot" href={button.href} title={button.alt}>
+        <img src={button.image} alt={button.alt} width="88" height="31" />
+      </a>
+    ))
+  }
+</div>
+
+<style>
+  .row {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .slot {
+    width: 88px;
+    height: 31px;
+    border: 1px dashed #666;
+    background: #d4d4d4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .slot img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+</style>

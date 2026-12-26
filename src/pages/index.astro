@@ -1,17 +1,19 @@
 ---
 import { getCollection } from "astro:content";
+import AboutWindow from "../components/AboutWindow.astro";
+import AffiliateRow from "../components/AffiliateRow.astro";
+import Banner from "../components/Banner.astro";
 import ButtonGridWindow from "../components/ButtonGridWindow.astro";
-import GithubFeedWindow from "../components/GithubFeedWindow.astro";
+import CommitsWindow from "../components/CommitsWindow.astro";
 import GuestbookWindow from "../components/GuestbookWindow.astro";
-import LinksWindow from "../components/LinksWindow.astro";
+import Pagedoll from "../components/Pagedoll.astro";
 import ProjectsWindow from "../components/ProjectsWindow.astro";
-import WalletWindow from "../components/WalletWindow.astro";
 import XFeedWindow from "../components/XFeedWindow.astro";
 import { affiliateButtons, personalityButtons } from "../data/buttons";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { getGithubActivity } from "../lib/github";
+import { getContributionDays } from "../lib/contributions";
 
-const githubItems = await getGithubActivity();
+const contributionDays = await getContributionDays();
 const featuredProjects = (await getCollection("projects"))
   .filter((project) => project.data.featured)
   .sort((a, b) => a.data.order - b.data.order)
@@ -19,26 +21,30 @@ const featuredProjects = (await getCollection("projects"))
 ---
 
 <BaseLayout title="waow" current="home">
-  <main class="stage" id="main">
-    <div class="slot-wallet"><WalletWindow /></div>
-    <div class="slot-xfeed"><XFeedWindow /></div>
-    <div class="slot-personality">
-      <ButtonGridWindow
-        title="PERSONALITY"
-        buttons={personalityButtons}
-        caption="personality buttons — placeholders"
-      />
+  <main class="home" id="main">
+    <Banner />
+
+    <div class="columns">
+      <div class="col col-left">
+        <AboutWindow />
+        <ButtonGridWindow
+          title="PERSONALITY"
+          buttons={personalityButtons}
+          caption="personality buttons"
+        />
+        <XFeedWindow />
+      </div>
+
+      <div class="col col-center">
+        <ProjectsWindow projects={featuredProjects} />
+        <AffiliateRow buttons={affiliateButtons} />
+        <GuestbookWindow />
+      </div>
+
+      <div class="col col-right">
+        <CommitsWindow days={contributionDays} />
+        <Pagedoll />
+      </div>
     </div>
-    <div class="slot-projects"><ProjectsWindow projects={featuredProjects} /></div>
-    <div class="slot-guestbook"><GuestbookWindow /></div>
-    <div class="slot-github"><GithubFeedWindow items={githubItems} /></div>
-    <div class="slot-affiliates">
-      <ButtonGridWindow
-        title="AFFILIATES"
-        buttons={affiliateButtons}
-        caption="affiliate buttons — placeholders"
-      />
-    </div>
-    <div class="slot-links"><LinksWindow /></div>
   </main>
 </BaseLayout>

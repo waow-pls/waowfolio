@@ -1,0 +1,47 @@
+---
+import { marqueeItems } from "../data/marquee";
+
+const line = marqueeItems.join(" | ");
+---
+
+<div class="marquee" aria-label="GitHub stats marquee placeholder">
+  <div class="track">
+    <span>{line}</span>
+    <span aria-hidden="true">{line}</span>
+  </div>
+</div>
+
+<style>
+  .marquee {
+    overflow: hidden;
+    margin: 0 -14px;
+    background: rgb(189, 1, 62);
+    color: #fff;
+    height: 22px;
+    display: flex;
+    align-items: center;
+  }
+
+  .track {
+    display: flex;
+    gap: 32px;
+    white-space: nowrap;
+    font-size: 11px;
+    animation: marquee-scroll 18s linear infinite;
+  }
+
+  @keyframes marquee-scroll {
+    from {
+      transform: translateX(-50%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .track {
+      animation: none;
+    }
+  }
+</style>

@@ -30,6 +30,4 @@ export const affiliateButtons: ButtonSlot[] = [
   placeholderButton("affiliate button 04"),
   placeholderButton("affiliate button 05"),
   placeholderButton("affiliate button 06"),
-  placeholderButton("affiliate button 07"),
-  placeholderButton("affiliate button 08"),
 ];

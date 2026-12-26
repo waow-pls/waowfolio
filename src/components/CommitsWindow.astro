@@ -1,0 +1,64 @@
+---
+import type { ContributionDay } from "../lib/contributions";
+import Window from "./Window.astro";
+
+interface Props {
+  days: ContributionDay[];
+}
+
+const { days } = Astro.props;
+const recent = days.slice(-84);
+const placeholder = recent.length === 0 || recent.every((day) => day.placeholder);
+---
+
+<Window title="COMMITS" panelPadding="6px">
+  <div
+    class="calendar"
+    role="img"
+    aria-label={
+      placeholder
+        ? "git commit calendar placeholder"
+        : "git commit calendar"
+    }
+  >
+    {
+      recent.map((day) => (
+        <span
+          class:list={["cell", `level-${Math.min(day.level, 4)}`]}
+          title={`${day.date}: level ${day.level}`}
+        />
+      ))
+    }
+  </div>
+  <div class="caption">
+    {placeholder ? "git commit calendar — placeholder" : "git commit calendar"}
+  </div>
+</Window>
+
+<style>
+  .calendar {
+    display: grid;
+    grid-template-columns: repeat(7, 12px);
+    gap: 3px;
+    justify-content: center;
+  }
+
+  .cell {
+    width: 12px;
+    height: 12px;
+    background: #c8c8c8;
+  }
+
+  .level-1 { background: #9be9a8; }
+  .level-2 { background: #40c463; }
+  .level-3 { background: #30a14e; }
+  .level-4 { background: #216e39; }
+
+  .caption {
+    margin-top: 8px;
+    text-align: center;
+    font-size: 10px;
+    color: #60739f;
+    white-space: nowrap;
+  }
+</style>

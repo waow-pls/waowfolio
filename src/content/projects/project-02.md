@@ -1,7 +1,7 @@
 ---
 title: "Project 02 — placeholder"
 description: "Placeholder description — one or two lines about this project go here."
-tags: ["solana", "tool"]
+tags: ["solana", "coin"]
 image: "/placeholders/project.svg"
 imageAlt: "placeholder image"
 featured: true
