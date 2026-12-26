@@ -22,12 +22,11 @@ const featuredProjects = (await getCollection("projects"))
 ---
 
 <BaseLayout title="waow" current="home" showNavbar={false}>
+  <div class="site-header">
+    <Banner />
+    <Navbar current="home" attached />
+  </div>
   <main class="home" id="main">
-    <div class="site-header">
-      <Navbar current="home" attached />
-      <Banner />
-    </div>
-
     <div class="columns">
       <div class="col col-left">
         <AboutWindow />
