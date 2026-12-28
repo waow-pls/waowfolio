@@ -1,11 +1,17 @@
 ---
-import { GITHUB_URL, SOL_WALLET_ADDRESS, X_URL_PLACEHOLDER } from "../config";
+import {
+  GITHUB_URL,
+  SOL_WALLET_ADDRESS,
+  SOL_WALLET_IS_PLACEHOLDER,
+  X_URL_IS_PLACEHOLDER,
+  X_URL_PLACEHOLDER,
+} from "../config";
 import IconGithub from "./IconGithub.astro";
 import IconWallet from "./IconWallet.astro";
 import IconX from "./IconX.astro";
 
 interface Props {
-  current?: "home" | "about" | "blog" | "sitemap";
+  current?: "home" | "about" | "blog" | "sitemap" | "projects" | "guestbook";
   attached?: boolean;
 }
 
@@ -31,23 +37,47 @@ const links = [
     }
   </div>
   <div class="social">
-    <a href={X_URL_PLACEHOLDER} aria-label="X / Twitter placeholder">
-      <IconX size={22} />
-    </a>
+    {
+      X_URL_IS_PLACEHOLDER ? (
+        <span
+          class="social-static"
+          aria-label="X / Twitter — URL not added yet"
+          title="X / Twitter — URL not added yet"
+        >
+          <IconX size={22} />
+        </span>
+      ) : (
+        <a href={X_URL_PLACEHOLDER} aria-label="X / Twitter">
+          <IconX size={22} />
+        </a>
+      )
+    }
     <a href={GITHUB_URL} aria-label="GitHub" rel="noopener noreferrer">
       <IconGithub size={26} />
     </a>
-    <button
-      class="wallet"
-      type="button"
-      data-copy-wallet
-      data-full-address={SOL_WALLET_ADDRESS}
-      aria-label="Copy Solana wallet placeholder address"
-      title={SOL_WALLET_ADDRESS}
-    >
-      <IconWallet size={22} />
-      <span class="copied" hidden>copied</span>
-    </button>
+    {
+      SOL_WALLET_IS_PLACEHOLDER ? (
+        <span
+          class="wallet wallet-unset"
+          aria-label="Solana wallet address not added yet"
+          title="Solana wallet address not added yet"
+        >
+          <IconWallet size={22} />
+        </span>
+      ) : (
+        <button
+          class="wallet"
+          type="button"
+          data-copy-wallet
+          data-full-address={SOL_WALLET_ADDRESS}
+          aria-label="Copy Solana wallet address"
+          title="Copy Solana wallet address"
+        >
+          <IconWallet size={22} />
+          <span class="copied" hidden>copied</span>
+        </button>
+      )
+    }
   </div>
 </nav>
 
@@ -112,7 +142,8 @@ const links = [
     padding-right: 4px;
   }
 
-  .social a {
+  .social a,
+  .social-static {
     color: whitesmoke;
     display: flex;
   }
@@ -134,6 +165,10 @@ const links = [
     cursor: pointer;
     font-family: "ChicagoFLF", sans-serif;
     font-size: 14px;
+  }
+
+  .wallet-unset {
+    cursor: default;
   }
 
   .wallet.is-copied :global(svg) {
@@ -178,10 +213,10 @@ const links = [
 
     try {
       await navigator.clipboard.writeText(value);
-      button.setAttribute("aria-label", "Copied Solana wallet placeholder address");
+      button.setAttribute("aria-label", "Copied Solana wallet address");
       if (copied) copied.textContent = "copied";
     } catch {
-      button.setAttribute("aria-label", "Copy failed");
+      button.setAttribute("aria-label", "Copy failed. Try again.");
       if (copied) copied.textContent = "copy failed";
     }
 

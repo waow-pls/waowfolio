@@ -10,11 +10,17 @@ const { buttons } = Astro.props;
 
 <div class="row">
   {
-    buttons.map((button) => (
-      <a class="slot" href={button.href} title={button.alt}>
-        <img src={button.image} alt={button.alt} width="88" height="31" />
-      </a>
-    ))
+    buttons.map((button) =>
+      button.href ? (
+        <a class="slot" href={button.href} title={button.alt}>
+          <img src={button.image} alt={button.alt} width="88" height="31" />
+        </a>
+      ) : (
+        <span class="slot" title={button.alt}>
+          <img src={button.image} alt={button.alt} width="88" height="31" />
+        </span>
+      ),
+    )
   }
 </div>
 
