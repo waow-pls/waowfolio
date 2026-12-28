@@ -22,12 +22,19 @@ const featuredProjects = (await getCollection("projects"))
 ---
 
 <BaseLayout title="waow" current="home" showNavbar={false}>
-  <div class="site-header">
+  <header class="site-header">
     <Banner />
-    <Navbar current="home" attached />
-  </div>
-  <main class="home" id="main">
+  </header>
+  <Navbar current="home" attached />
+  <main class="home" id="main" tabindex="-1">
+    <h1 class="sr-only">waow</h1>
     <div class="columns">
+      <div class="col col-center">
+        <ProjectsWindow projects={featuredProjects} />
+        <AffiliateRow buttons={affiliateButtons} />
+        <GuestbookWindow />
+      </div>
+
       <div class="col col-left">
         <AboutWindow />
         <ButtonGridWindow
@@ -36,12 +43,6 @@ const featuredProjects = (await getCollection("projects"))
           caption="personality buttons"
         />
         <XFeedWindow />
-      </div>
-
-      <div class="col col-center">
-        <ProjectsWindow projects={featuredProjects} />
-        <AffiliateRow buttons={affiliateButtons} />
-        <GuestbookWindow />
       </div>
 
       <div class="col col-right">
