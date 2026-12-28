@@ -31,3 +31,6 @@ export const affiliateButtons: ButtonSlot[] = [
 	placeholderButton('affiliate button 05'),
 	placeholderButton('affiliate button 06'),
 ];
+
+/** Homepage PERSONALITY window still imports this name. */
+export const personalityButtons = miscButtons;

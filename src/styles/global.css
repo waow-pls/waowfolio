@@ -58,6 +58,10 @@ body {
   color: var(--text);
 }
 
+body.home-doodle {
+  background: #0c0c11;
+}
+
 a {
   color: var(--link);
   text-decoration: none;
@@ -119,6 +123,8 @@ hr.div {
 }
 
 .page {
+  position: relative;
+  z-index: 1;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
