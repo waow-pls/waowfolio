@@ -50,16 +50,12 @@ html {
 
 body {
   min-height: 100vh;
-  background: var(--bg) url("/spacebg.png") repeat;
+  background: #0c0c11;
   font-family: "JetBrains Mono", monospace;
   font-weight: 300;
   font-size: 12px;
   line-height: 1.35;
   color: var(--text);
-}
-
-body.home-doodle {
-  background: #0c0c11;
 }
 
 a {

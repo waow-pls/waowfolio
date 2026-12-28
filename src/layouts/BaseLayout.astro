@@ -23,8 +23,8 @@ const { title, current = "home", showNavbar = true } = Astro.props;
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
   </head>
-  <body class:list={[current === "home" && "home-doodle"]}>
-    {current === "home" && <DoodleBackground />}
+  <body>
+    <DoodleBackground />
     <a class="skip-link" href="#main">Skip to content</a>
     <div class:list={["page", current === "home" && "page-home"]}>
       {showNavbar && <Navbar current={current} />}
