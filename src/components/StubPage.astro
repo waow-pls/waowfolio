@@ -13,7 +13,8 @@ const { title, windowTitle, current, missing } = Astro.props;
 ---
 
 <BaseLayout title={title} current={current}>
-  <main class="stub" id="main">
+  <main class="stub" id="main" tabindex="-1">
+    <h1 class="sr-only">{title}</h1>
     <Window title={windowTitle}>
       <p class="status">under construction</p>
       <p>{missing}</p>

@@ -25,10 +25,9 @@ const preview = guestbookEntries.slice(0, 3);
 <style>
   .gb-row {
     display: flex;
-    gap: 8px;
+    flex-wrap: wrap;
+    gap: 4px 8px;
     align-items: baseline;
-    white-space: nowrap;
-    overflow: hidden;
     min-width: 0;
   }
 
@@ -37,10 +36,8 @@ const preview = guestbookEntries.slice(0, 3);
   }
 
   .msg {
-    flex: 1;
+    flex: 1 1 12ch;
     min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
   }
 
   .when {
@@ -55,5 +52,11 @@ const preview = guestbookEntries.slice(0, 3);
 
   .gb-more {
     text-align: center;
+  }
+
+  .gb-more a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
   }
 </style>
