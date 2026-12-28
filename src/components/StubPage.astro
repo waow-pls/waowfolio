@@ -5,16 +5,29 @@ import Window from "./Window.astro";
 interface Props {
   title: string;
   windowTitle: string;
-  current?: "home" | "about" | "blog" | "sitemap";
+  current?: "home" | "about" | "blog" | "sitemap" | "projects" | "guestbook";
+  missing: string;
 }
 
-const { title, windowTitle, current } = Astro.props;
+const { title, windowTitle, current, missing } = Astro.props;
 ---
 
 <BaseLayout title={title} current={current}>
   <main class="stub" id="main">
     <Window title={windowTitle}>
-      <p>under construction</p>
+      <p class="status">under construction</p>
+      <p>{missing}</p>
+      <p class="next"><a href="/">Back to Home</a></p>
     </Window>
   </main>
 </BaseLayout>
+
+<style>
+  .status {
+    margin-bottom: 8px;
+  }
+
+  .next {
+    margin-top: 10px;
+  }
+</style>

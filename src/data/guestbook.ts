@@ -11,20 +11,17 @@ export type GuestbookEntry = {
 export const guestbookEntries: GuestbookEntry[] = [
   {
     name: "placeholder name 01",
-    message:
-      "placeholder guestbook message, truncated so it stays on one line…",
+    message: "placeholder guestbook message 01",
     date: "placeholder date",
   },
   {
     name: "placeholder name 02",
-    message:
-      "placeholder guestbook message, truncated so it stays on one line…",
+    message: "placeholder guestbook message 02",
     date: "placeholder date",
   },
   {
     name: "placeholder name 03",
-    message:
-      "placeholder guestbook message, truncated so it stays on one line…",
+    message: "placeholder guestbook message 03",
     date: "placeholder date",
   },
 ];

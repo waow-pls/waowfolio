@@ -34,7 +34,7 @@ npm run check     # TypeScript / Astro diagnostics
 
 Placeholder copy is labeled as placeholder on purpose. Do not replace it with invented addresses, handles, or URLs.
 
-The navbar wallet icon copies `SOL_WALLET_ADDRESS`.
+While `SOL_WALLET_ADDRESS` is still `SOL_WALLET_ADDRESS_PLACEHOLDER`, the navbar wallet icon is labeled as not added yet and does not copy. After a real address is set, the icon copies that address.
 
 ## GitHub commits
 
@@ -43,4 +43,4 @@ At build time the homepage fetches the public contribution calendar for `waow-pl
 ## Pages
 
 - `/` homepage
-- `/about`, `/blog`, `/sitemap`, `/projects`, `/guestbook` — stub pages that say `under construction`
+- `/about`, `/blog`, `/sitemap`, `/projects`, `/guestbook` — stub pages that say `under construction`, name what is missing, and link back to Home

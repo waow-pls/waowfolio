@@ -1,17 +1,17 @@
 /**
- * 88x31 button grids. Each slot needs an image, a link, and alt text.
- * Swap the placeholder SVG and href when real buttons are ready.
+ * 88x31 button grids. Each slot needs an image and alt text.
+ * Leave href unset while the slot is a labeled placeholder.
+ * Swap the placeholder SVG and add href when real buttons are ready.
  */
 export type ButtonSlot = {
   image: string;
-  href: string;
+  href?: string;
   alt: string;
 };
 
 const placeholderButton = (label: string): ButtonSlot => ({
   image: "/placeholders/button-88x31.svg",
-  href: "#button-placeholder",
-  alt: `${label} — placeholder 88x31 button`,
+  alt: `${label} — placeholder 88x31 button, link not added yet`,
 });
 
 export const personalityButtons: ButtonSlot[] = [

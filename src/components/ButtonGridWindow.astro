@@ -14,11 +14,17 @@ const { title, buttons, caption } = Astro.props;
 <Window title={title}>
   <div class="grid">
     {
-      buttons.map((button) => (
-        <a class="slot" href={button.href} title={button.alt}>
-          <img src={button.image} alt={button.alt} width="88" height="31" />
-        </a>
-      ))
+      buttons.map((button) =>
+        button.href ? (
+          <a class="slot" href={button.href} title={button.alt}>
+            <img src={button.image} alt={button.alt} width="88" height="31" />
+          </a>
+        ) : (
+          <span class="slot" title={button.alt}>
+            <img src={button.image} alt={button.alt} width="88" height="31" />
+          </span>
+        ),
+      )
     }
   </div>
   <div class="caption">{caption}</div>
