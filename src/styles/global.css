@@ -50,7 +50,7 @@ html {
 
 body {
   min-height: 100vh;
-  background: var(--bg) url("/spacebg.png") repeat;
+  background: #0c0c11;
   font-family: "JetBrains Mono", monospace;
   font-weight: 300;
   font-size: 12px;
@@ -119,6 +119,8 @@ hr.div {
 }
 
 .page {
+  position: relative;
+  z-index: 1;
   min-height: 100vh;
   display: flex;
   flex-direction: column;

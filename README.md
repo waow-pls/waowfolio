@@ -29,7 +29,7 @@ npm run check     # TypeScript / Astro diagnostics
 | GitHub contribution calendar fetch + fallback | `src/lib/contributions.ts`                    |
 | Window chrome                                 | `src/components/Window.astro`                 |
 | Homepage layout                               | `src/pages/index.astro`                       |
-| Fonts and starfield                           | `public/fonts/`, `public/spacebg.png`         |
+| Fonts and site doodle background              | `public/fonts/`, `src/doodle/planet-scene.txt` |
 | Placeholder images                            | `public/placeholders/`                        |
 
 Placeholder copy is labeled as placeholder on purpose. Do not replace it with invented addresses, handles, or URLs.

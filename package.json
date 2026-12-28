@@ -13,7 +13,8 @@
     "astro": "astro"
   },
   "dependencies": {
-    "astro": "^7.5.2"
+    "astro": "^7.5.2",
+    "css-doodle": "^0.74.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
