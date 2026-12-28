@@ -11,7 +11,7 @@ import IconWallet from "./IconWallet.astro";
 import IconX from "./IconX.astro";
 
 interface Props {
-  current?: "home" | "about" | "blog" | "sitemap" | "projects" | "guestbook";
+  current?: "home" | "about" | "blog" | "projects";
   attached?: boolean;
 }
 
@@ -21,7 +21,7 @@ const links = [
   { href: "/", id: "home", label: "Home" },
   { href: "/about", id: "about", label: "About" },
   { href: "/blog", id: "blog", label: "Blog" },
-  { href: "/sitemap", id: "sitemap", label: "Sitemap" },
+  { href: "/projects", id: "projects", label: "Projects" },
 ] as const;
 ---
 
